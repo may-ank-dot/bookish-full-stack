@@ -1,4 +1,4 @@
-package com.bookiss.book.dto;
+package com.bookiss.book.dto.client;
 
 public record RegisterRequest(
         String firstName,

@@ -1,8 +1,8 @@
 package com.bookiss.book.controller;
 
-import com.bookiss.book.dto.AuthResponse;
-import com.bookiss.book.dto.LoginRequest;
-import com.bookiss.book.dto.RegisterRequest;
+import com.bookiss.book.dto.auth.AuthResponse;
+import com.bookiss.book.dto.auth.LoginRequest;
+import com.bookiss.book.dto.client.RegisterRequest;
 import com.bookiss.book.model.client.ClientModel;
 import com.bookiss.book.repository.ClientRepository;
 import com.bookiss.book.security.JwtService;
