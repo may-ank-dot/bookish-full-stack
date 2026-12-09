@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -74,6 +75,33 @@ public class InquiryService {
 
         inquiry.setStatus(normalizedStatus);
         inquiryRepository.save(inquiry);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Map<String, Object>> getSentInquiries(ClientModel buyer) {
+        return inquiryRepository.findByBuyerIdOrderByCreatedAtDesc(buyer.getId())
+                .stream()
+                .map( inq -> {
+                    boolean isAccepted = inq.getStatus().equalsIgnoreCase("ACCEPTED");
+                    ClientModel seller = inq.getBook().getClient();
+
+                    Map<String, Object> dto = new HashMap<>();
+                    dto.put("id", inq.getId());
+                    dto.put("bookId", inq.getBook().getId());
+                    dto.put("bookTitle", inq.getBook().getTitle());
+                    dto.put("bookPrice", inq.getBook().getPrice());
+                    dto.put("sellerName", seller != null
+                            ? seller.getFirstName() + " " + seller.getLastName()
+                            : inq.getBook().getCompany().getBrandName());
+                    dto.put("sellerCity", inq.getBook().getCity());
+                    // Privacy guard: reveal phone ONLY after seller accepts
+                    dto.put("sellerPhone", isAccepted && seller != null ? seller.getPhone() : null);
+                    dto.put("message", inq.getMessage());
+                    dto.put("status", inq.getStatus());
+                    dto.put("createdAt", inq.getCreatedAt());
+                    return dto;
+                })
+                .toList();
     }
 
 }

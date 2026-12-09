@@ -43,7 +43,6 @@ public class InquiryController {
         return ResponseEntity.ok(inquiryService.getReceivedInquiries(seller));
     }
 
-    // Add this endpoint inside InquiryController.java
     @PatchMapping("/{id}/status")
     public ResponseEntity<?> respondToInquiry(
             @PathVariable Long id,
@@ -63,5 +62,13 @@ public class InquiryController {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
     }
+
+    @GetMapping("/sent")
+    public ResponseEntity<List<Map<String, Object>>> getSentInquiries(
+            @AuthenticationPrincipal ClientModel buyer
+    ) {
+        return ResponseEntity.ok(inquiryService.getSentInquiries(buyer));
+    }
+
 
 }
