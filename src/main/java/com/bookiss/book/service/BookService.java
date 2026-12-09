@@ -7,6 +7,7 @@ import com.bookiss.book.model.client.ClientModel;
 import com.bookiss.book.model.company.CompanyModel;
 import com.bookiss.book.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -74,6 +75,65 @@ public class BookService {
         book.setCompany(company);
 
         return BookResponse.fromEntity(bookRepository.save(book));
+    }
+
+    public List<BookResponse> getMyListings(UserDetails currentUser) {
+        List<BookModel> books;
+        if(currentUser instanceof ClientModel client) {
+            books = bookRepository.findByClientId(client.getId());
+        } else if(currentUser instanceof CompanyModel company) {
+            books = bookRepository.findByCompanyId(company.getId());
+        } else {
+            throw new IllegalArgumentException("Unsupported user type");
+        }
+        return books.stream()
+                .map(BookResponse::fromEntity)
+                .toList();
+    }
+
+    @Transactional
+    public BookResponse updateBook(Long bookId, UserDetails currentUser, BookRequest request) {
+        BookModel book = getOwnedBookOrThrow(bookId, currentUser);
+        if(request.title() != null) book.setTitle(request.title());
+        if(request.description() != null) book.setDescription(request.description());
+        if(request.price() != null) book.setPrice(request.price());
+        if(request.bookCondition() != null) book.setBookCondition(request.bookCondition());
+        if(request.stock() != null) book.setStock(request.stock());
+        if(request.imageUrl() != null) book.setImageUrl(request.imageUrl());
+        if(request.category() != null) book.setCategory(request.category());
+
+        return BookResponse.fromEntity(bookRepository.save(book));
+    }
+
+    @Transactional
+    public BookResponse markAsSold(Long bookId, UserDetails currentUser) {
+        BookModel book = getOwnedBookOrThrow(bookId,currentUser);
+        book.setStock(0);
+        return BookResponse.fromEntity(bookRepository.save(book));
+    }
+
+    @Transactional
+    public void deleteBook(Long bookId, UserDetails currentUser) {
+        BookModel book = getOwnedBookOrThrow(bookId,currentUser);
+        bookRepository.delete(book);
+    }
+    // Helper method to verify loggedin user owns the book
+    private BookModel getOwnedBookOrThrow(Long bookId, UserDetails currentUser) {
+        BookModel book = bookRepository.findById(bookId)
+                .orElseThrow(
+                        () -> new IllegalArgumentException("Book with id " + bookId + " not found.")
+                );
+
+        boolean isOwner = false;
+        if(currentUser instanceof ClientModel client) {
+            isOwner = book.getClient().getId().equals(client.getId());
+        } else if(currentUser instanceof CompanyModel company) {
+            isOwner = book.getCompany().getId().equals(company.getId());
+        }
+        if(!isOwner) {
+            throw new SecurityException("You are not allowed to modify or delete this book.");
+        }
+        return book;
     }
 }
 

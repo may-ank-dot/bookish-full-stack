@@ -5,13 +5,19 @@ import com.bookiss.book.dto.book.BookResponse;
 import com.bookiss.book.model.client.ClientModel;
 import com.bookiss.book.model.company.CompanyModel;
 import com.bookiss.book.service.BookService;
+import com.bookiss.book.service.CompanyService;
+import com.bookiss.book.service.FileStorageService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
-        import java.util.List;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/books")
@@ -19,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 public class BookController {
 
     private final BookService bookService;
+    private final FileStorageService fileStorageService;
 
     // Public: Filter books by area (city/zip), category, name (title), or condition (NEW / SECOND_HAND)
     @GetMapping
@@ -56,5 +63,80 @@ public class BookController {
             @RequestBody BookRequest request
     ) {
         return ResponseEntity.ok(bookService.addBookByCompany(company, request));
+    }
+
+    @GetMapping("my-listings")
+    @PreAuthorize("hasAnyRole('COMPANY','CLIENT')")
+    public ResponseEntity<List<BookResponse>> getMyListings(
+            @AuthenticationPrincipal UserDetails currentUser
+    ) {
+        return ResponseEntity.ok(bookService.getMyListings(currentUser));
+    }
+
+    @PutMapping("{id}")
+    @PreAuthorize("hasAnyRole('COMPANY', 'CLIENT'")
+    public ResponseEntity<?> updateBook(
+            @AuthenticationPrincipal UserDetails currentUser,
+            @PathVariable Long id,
+            @RequestBody BookRequest request
+    ) {
+        try {
+            return ResponseEntity.ok(bookService.updateBook(id,currentUser,request));
+        } catch (SecurityException e) {
+            return ResponseEntity.status(403).body(Map.of("error",e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @PatchMapping("/{id}/sold")
+    @PreAuthorize("hasAnyRole('COMPANY','CLIENT'")
+    public ResponseEntity<?> markBookAsSold(
+            @AuthenticationPrincipal UserDetails currentUser,
+            @PathVariable Long id
+    ) {
+       try {
+           return  ResponseEntity.ok(bookService.markAsSold(id,currentUser));
+       } catch (SecurityException e) {
+           return ResponseEntity.status(403).body(Map.of("error",e.getMessage()));
+       }  catch (IllegalArgumentException e) {
+           return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+       }
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('COMPANY','CLIENT'")
+    public ResponseEntity<?> deleteBook(
+            @AuthenticationPrincipal UserDetails currentUser,
+            @PathVariable Long id
+    ) {
+        try {
+            bookService.deleteBook(id,currentUser);
+            return ResponseEntity.ok().body(Map.of("message", "Book has been deleted"));
+        } catch (SecurityException e) {
+            return ResponseEntity.status(403).body(Map.of("error",e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @PostMapping("/upload-image")
+    @PreAuthorize("hasAnyRole('COMPANY','CLIENT')")
+    public ResponseEntity<?> uploadBookImage(
+        @RequestParam("file")MultipartFile file,
+        HttpServletRequest request
+    ) {
+        try {
+            String relativePath = fileStorageService.storeImage(file);
+            String baseUrl = request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort();
+            String fullUrl = baseUrl + relativePath;
+
+            return ResponseEntity.ok(Map.of(
+                    "imageUrl", fullUrl,
+                    "path", relativePath
+            ));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
     }
 }
