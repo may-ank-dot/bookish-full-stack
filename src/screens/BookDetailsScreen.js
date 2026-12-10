@@ -25,7 +25,7 @@ export default function BookDetailsScreen({ route }) {
     Linking.openURL(`tel:${book.sellerPhone}`);
   };
 
-  const handleWhatsApp = () => {
+  const handleWhatsApp = async () => {
     if (!book.sellerPhone) {
       return Alert.alert('Unavailable', 'Seller phone number not provided.');
     }
@@ -34,8 +34,14 @@ export default function BookDetailsScreen({ route }) {
     const message = encodeURIComponent(
       `Hi ${book.sellerName}, I saw your book "${book.title}" on Bookiss for ₹${book.price}. Is it still available?`
     );
-    Linking.openURL(`https://wa.me{formattedPhone}?text=${message}`);
+
+    const appUrl = `whatsapp://send?phone=${formattedPhone}&text=${message}`;
+    const webUrl = `https://wa.me{formattedPhone}?text=${message}`;
+
+    const supported = await Linking.canOpenURL(appUrl);
+    await Linking.openURL(supported ? appUrl : webUrl);
   };
+
 
   const handleSendInquiry = async () => {
     if (sending || requestSent) return;

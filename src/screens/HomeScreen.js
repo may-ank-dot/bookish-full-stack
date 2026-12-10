@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
+import { AuthContext } from '../context/AuthContext';
 import {
   View, Text, TextInput, FlatList, Image, TouchableOpacity,
   StyleSheet, ScrollView, RefreshControl
@@ -14,8 +15,9 @@ const CONDITIONS = [
 ];
 
 export default function HomeScreen({ navigation }) {
+  const { userCity } = useContext(AuthContext);
+  const [city, setCity] = useState(userCity || '');
   const [books, setBooks] = useState([]);
-  const [city, setCity] = useState('Muzaffarpur');
   const [title, setTitle] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedCondition, setSelectedCondition] = useState(null);
@@ -40,8 +42,14 @@ export default function HomeScreen({ navigation }) {
   };
 
   useEffect(() => {
+    if (userCity) {
+        setCity(userCity);
+    }
+  }, [userCity]);
+
+  useEffect(() => {
     fetchBooks();
-  }, [selectedCategory, selectedCondition]);
+  }, [selectedCategory, selectedCondition,userCity]);
 
   return (
     <View style={styles.container}>

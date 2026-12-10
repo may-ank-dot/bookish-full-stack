@@ -15,7 +15,9 @@ import apiClient from '../api/apiClient';
 import { AuthContext } from '../context/AuthContext';
 
 export default function MyListingsScreen() {
-  const { logout } = useContext(AuthContext);
+  const { userRole, logout } = useContext(AuthContext);
+  const isCompany = userRole?.toUpperCase() === 'COMPANY';
+
   const [activeTab, setActiveTab] = useState('BOOKS'); // 'BOOKS' | 'RECEIVED' | 'SENT'
   const [listings, setListings] = useState([]);
   const [receivedInquiries, setReceivedInquiries] = useState([]);
@@ -25,14 +27,17 @@ export default function MyListingsScreen() {
   const loadData = async () => {
     setRefreshing(true);
     try {
-      const [booksRes, receivedRes, sentRes] = await Promise.all([
-        apiClient.get('/api/books/my-listings'),
-        apiClient.get('/api/inquiries/received'),
-        apiClient.get('/api/inquiries/sent'),
-      ]);
+      const booksRes = await apiClient.get('/api/books/my-listings');
       setListings(booksRes.data);
-      setReceivedInquiries(receivedRes.data);
-      setSentInquiries(sentRes.data);
+
+      if (!isCompany) {
+        const [receivedRes, sentRes] = await Promise.all([
+          apiClient.get('/api/inquiries/received'),
+          apiClient.get('/api/inquiries/sent'),
+        ]);
+        setReceivedInquiries(receivedRes.data);
+        setSentInquiries(sentRes.data);
+      }
     } catch (err) {
       console.error('Error loading dashboard data:', err);
     } finally {
@@ -43,7 +48,7 @@ export default function MyListingsScreen() {
   useFocusEffect(
     useCallback(() => {
       loadData();
-    }, [])
+    }, [isCompany])
   );
 
   const markAsSold = async (id) => {

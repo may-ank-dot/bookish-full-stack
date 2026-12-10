@@ -35,23 +35,27 @@ export default function SellBookScreen({ navigation }) {
       let uploadedImageUrl = null;
 
       // Step 1: Upload image if selected
-      if (photoUri) {
-        const formData = new FormData();
-        formData.append('file', {
-          uri: photoUri,
-          name: 'book.jpg',
-          type: 'image/jpeg',
-        });
+    if (photoUri) {
+      const filename = photoUri.split('/').pop() || 'book.jpg';
+      const match = /\.(\w+)$/.exec(filename);
+      const type = match ? `image/${match[1] === 'jpg' ? 'jpeg' : match[1]}` : 'image/jpeg';
 
-        const uploadRes = await fetch(`${BASE_URL}/api/books/upload-image`, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${userToken}` },
-          body: formData,
-        });
-        const uploadData = await uploadRes.json();
-        uploadedImageUrl = uploadData.imageUrl;
-      }
+      const formData = new FormData();
+      formData.append('file', {
+        uri: photoUri,
+        name: filename,
+        type: type,
+      });
 
+      const uploadRes = await apiClient.post('/api/books/upload-image', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+
+      uploadedImageUrl = uploadRes.data.imageUrl;
+    }
+      console.log("before s")
       // Step 2: Create book listing based on role
       const endpoint = userRole?.toUpperCase() === 'COMPANY'
         ? '/api/books/company/add'
