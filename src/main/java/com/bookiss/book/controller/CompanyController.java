@@ -27,6 +27,7 @@ public class CompanyController {
     // Public: View single brand details
     @GetMapping("/{id}")
     public ResponseEntity<CompanyResponse> getCompanyDetails(@PathVariable Long id) {
+        System.out.println("hello");
         return ResponseEntity.ok(companyService.getCompanyById(id));
     }
 

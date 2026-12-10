@@ -1,6 +1,7 @@
 package com.bookiss.book.security;
 
 import com.bookiss.book.repository.ClientRepository;
+import com.bookiss.book.repository.CompanyRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -26,12 +27,14 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final ClientRepository clientRepository;
+    private final CompanyRepository companyRepository;
 
     @Bean
     public UserDetailsService userDetailsService() {
         return username -> clientRepository.findByEmail(username)
-                .<UserDetails> map(client -> client)
-                .orElseThrow(() -> new UsernameNotFoundException("Client not found with email: " + username));
+                .<UserDetails>map(client -> client)
+                .orElseGet(() -> companyRepository.findByEmail(username)
+                        .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + username)));
     }
 
     @Bean

@@ -127,6 +127,7 @@ public class BookController {
         HttpServletRequest request
     ) {
         try {
+            System.out.println("hello");
             String relativePath = fileStorageService.storeImage(file);
             String baseUrl = request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort();
             String fullUrl = baseUrl + relativePath;
