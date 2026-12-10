@@ -1,0 +1,139 @@
+package com.bookiss.book.service;
+
+import com.bookiss.book.dto.book.BookRequest;
+import com.bookiss.book.dto.book.BookResponse;
+import com.bookiss.book.model.book.BookModel;
+import com.bookiss.book.model.client.ClientModel;
+import com.bookiss.book.model.company.CompanyModel;
+import com.bookiss.book.repository.BookRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class BookService {
+
+    private final BookRepository bookRepository;
+
+    // Browse & filter books by area, category, title, and condition
+    public List<BookResponse> filterBooks(String city, String zip, String category, String title, String condition) {
+        return bookRepository.searchBooks(city, zip, category, title, condition)
+                .stream()
+                .map(BookResponse::fromEntity)
+                .toList();
+    }
+
+    // Get all books sold by a specific local company/brand
+    public List<BookResponse> getBooksByCompany(Long companyId) {
+        return bookRepository.findByCompanyId(companyId)
+                .stream()
+                .map(BookResponse::fromEntity)
+                .toList();
+    }
+
+    // Client lists a second-hand book in their area
+    @Transactional
+    public BookResponse addSecondHandBookByClient(ClientModel client, BookRequest request) {
+        if (client.getCity() == null || client.getZip() == null) {
+            throw new IllegalArgumentException("Please update your city and zip in your profile before listing a book.");
+        }
+
+        BookModel book = new BookModel();
+        book.setTitle(request.title());
+        book.setAuthor(request.author());
+        book.setCategory(request.category());
+        book.setDescription(request.description());
+        book.setPrice(request.price());
+        book.setBookCondition("SECOND_HAND");
+        book.setStock(request.stock() != null ? request.stock() : 1);
+        book.setImageUrl(request.imageUrl());
+        book.setCity(client.getCity());
+        book.setZip(client.getZip());
+        book.setClient(client);
+
+        return BookResponse.fromEntity(bookRepository.save(book));
+    }
+
+    // Company/Brand lists a book in their area
+    @Transactional
+    public BookResponse addBookByCompany(CompanyModel company, BookRequest request) {
+        BookModel book = new BookModel();
+        book.setTitle(request.title());
+        book.setAuthor(request.author());
+        book.setCategory(request.category());
+        book.setDescription(request.description());
+        book.setPrice(request.price());
+        book.setBookCondition(request.bookCondition() != null ? request.bookCondition() : "NEW");
+        book.setStock(request.stock() != null ? request.stock() : 1);
+        book.setImageUrl(request.imageUrl());
+        book.setCity(company.getCity());
+        book.setZip(company.getZip());
+        book.setCompany(company);
+
+        return BookResponse.fromEntity(bookRepository.save(book));
+    }
+
+    public List<BookResponse> getMyListings(UserDetails currentUser) {
+        List<BookModel> books;
+        if(currentUser instanceof ClientModel client) {
+            books = bookRepository.findByClientId(client.getId());
+        } else if(currentUser instanceof CompanyModel company) {
+            books = bookRepository.findByCompanyId(company.getId());
+        } else {
+            throw new IllegalArgumentException("Unsupported user type");
+        }
+        return books.stream()
+                .map(BookResponse::fromEntity)
+                .toList();
+    }
+
+    @Transactional
+    public BookResponse updateBook(Long bookId, UserDetails currentUser, BookRequest request) {
+        BookModel book = getOwnedBookOrThrow(bookId, currentUser);
+        if(request.title() != null) book.setTitle(request.title());
+        if(request.description() != null) book.setDescription(request.description());
+        if(request.price() != null) book.setPrice(request.price());
+        if(request.bookCondition() != null) book.setBookCondition(request.bookCondition());
+        if(request.stock() != null) book.setStock(request.stock());
+        if(request.imageUrl() != null) book.setImageUrl(request.imageUrl());
+        if(request.category() != null) book.setCategory(request.category());
+
+        return BookResponse.fromEntity(bookRepository.save(book));
+    }
+
+    @Transactional
+    public BookResponse markAsSold(Long bookId, UserDetails currentUser) {
+        BookModel book = getOwnedBookOrThrow(bookId,currentUser);
+        book.setStock(0);
+        return BookResponse.fromEntity(bookRepository.save(book));
+    }
+
+    @Transactional
+    public void deleteBook(Long bookId, UserDetails currentUser) {
+        BookModel book = getOwnedBookOrThrow(bookId,currentUser);
+        bookRepository.delete(book);
+    }
+    // Helper method to verify loggedin user owns the book
+    private BookModel getOwnedBookOrThrow(Long bookId, UserDetails currentUser) {
+        BookModel book = bookRepository.findById(bookId)
+                .orElseThrow(
+                        () -> new IllegalArgumentException("Book with id " + bookId + " not found.")
+                );
+
+        boolean isOwner = false;
+        if(currentUser instanceof ClientModel client) {
+            isOwner = book.getClient().getId().equals(client.getId());
+        } else if(currentUser instanceof CompanyModel company) {
+            isOwner = book.getCompany().getId().equals(company.getId());
+        }
+        if(!isOwner) {
+            throw new SecurityException("You are not allowed to modify or delete this book.");
+        }
+        return book;
+    }
+}
+
