@@ -41,8 +41,8 @@ function MainTabs() {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
-        tabBarActiveTintColor: '#2563EB',
-        tabBarInactiveTintColor: '#64748B',
+        tabBarActiveTintColor: '#5E2A2B',
+        tabBarInactiveTintColor: '#636380',
         tabBarIcon: ({ color, size }) => {
           let iconName = 'book';
           if (route.name === 'Browse') iconName = 'search';

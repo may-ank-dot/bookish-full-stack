@@ -81,7 +81,7 @@ export default function ProfileScreen() {
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#2563EB" />
+        <ActivityIndicator size="large" color="#636380" />
       </View>
     );
   }
@@ -93,7 +93,7 @@ export default function ProfileScreen() {
         <Ionicons
           name={isCompany ? 'storefront' : 'person-circle'}
           size={64}
-          color="#2563EB"
+          color="#636380"
         />
         <Text style={styles.displayName}>
           {isCompany ? profile.brandName : `${profile.firstName} ${profile.lastName}`}
@@ -176,7 +176,7 @@ export default function ProfileScreen() {
         {!isCompany && (
           <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={saving}>
             {saving ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color="#F5F3EF" />
             ) : (
               <Text style={styles.saveText}>Save Changes</Text>
             )}
@@ -185,7 +185,7 @@ export default function ProfileScreen() {
       </View>
 
       <TouchableOpacity style={styles.logoutBtn} onPress={logout}>
-        <Ionicons name="log-out-outline" size={20} color="#DC2626" />
+        <Ionicons name="log-out-outline" size={20} color="#FFF" />
         <Text style={styles.logoutText}>Log Out</Text>
       </TouchableOpacity>
     </ScrollView>
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   container: { padding: 16, backgroundColor: '#F1F5F9', flexGrow: 1 },
   headerCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFF',
     borderRadius: 12,
     padding: 20,
     alignItems: 'center',
@@ -212,8 +212,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginTop: 8,
   },
-  roleText: { fontSize: 12, fontWeight: 'bold', color: '#2563EB' },
-  formCard: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 16, elevation: 1 },
+  roleText: { fontSize: 12, fontWeight: 'bold', color: '#636380' },
+  formCard: { backgroundColor: '#FFF', borderRadius: 12, padding: 16, marginBottom: 16, elevation: 1 },
   sectionTitle: { fontSize: 16, fontWeight: 'bold', color: '#0F172A', marginBottom: 12 },
   label: { fontSize: 12, fontWeight: '600', color: '#475569', marginBottom: 4 },
   input: {
@@ -226,16 +226,16 @@ const styles = StyleSheet.create({
   },
   disabledInput: { backgroundColor: '#F8FAFC', color: '#64748B' },
   saveBtn: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#636380',
     padding: 14,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 4,
   },
-  saveText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
+  saveText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 15 },
   logoutBtn: {
     flexDirection: 'row',
-    backgroundColor: '#FEE2E2',
+    backgroundColor: '#5E2A2B',
     padding: 14,
     borderRadius: 10,
     justifyContent: 'center',
@@ -243,5 +243,5 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 24,
   },
-  logoutText: { color: '#DC2626', fontWeight: 'bold', fontSize: 15 },
+  logoutText: { color: '#FFF', fontWeight: 'bold', fontSize: 15 },
 });

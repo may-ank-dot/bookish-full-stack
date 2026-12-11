@@ -111,12 +111,12 @@ export default function SellBookScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: '#fff' },
+  container: { flex: 1, padding: 16, backgroundColor: '#F1F5F9' },
   heading: { fontSize: 22, fontWeight: 'bold', marginBottom: 16 },
   imagePicker: { height: 160, borderWidth: 1, borderStyle: 'dashed', borderColor: '#94A3B8', borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginBottom: 16 },
   preview: { width: '100%', height: '100%', borderRadius: 10 },
   imageText: { color: '#64748B', fontWeight: '600' },
   input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 8, padding: 12, marginBottom: 12 },
-  submitBtn: { backgroundColor: '#16A34A', padding: 14, borderRadius: 8, alignItems: 'center', marginTop: 8 },
-  submitText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  submitBtn: { backgroundColor: '#636380', padding: 14, borderRadius: 8, alignItems: 'center', marginTop: 8 },
+  submitText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 16 },
 });

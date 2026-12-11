@@ -125,7 +125,7 @@ export default function MyListingsScreen() {
       <View style={styles.topBar}>
         <Text style={styles.headerTitle}>My Activity</Text>
         <TouchableOpacity style={styles.logoutBtn} onPress={logout}>
-          <Ionicons name="log-out-outline" size={18} color="#DC2626" />
+          <Ionicons name="log-out-outline" size={18} color="#FFF" />
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
       </View>
@@ -183,12 +183,12 @@ export default function MyListingsScreen() {
               <View style={styles.actions}>
                 {item.stock > 0 && (
                   <TouchableOpacity style={styles.soldBtn} onPress={() => markAsSold(item.id)}>
-                    <Ionicons name="checkmark-done" size={16} color="#fff" />
+                    <Ionicons name="checkmark-done" size={16} color="#F5F3EF" />
                     <Text style={styles.btnText}>Mark Sold</Text>
                   </TouchableOpacity>
                 )}
                 <TouchableOpacity style={styles.delBtn} onPress={() => deleteBook(item.id)}>
-                  <Ionicons name="trash-outline" size={16} color="#fff" />
+                  <Ionicons name="trash-outline" size={16} color="#F5F3EF" />
                   <Text style={styles.btnText}>Delete</Text>
                 </TouchableOpacity>
               </View>
@@ -233,7 +233,7 @@ export default function MyListingsScreen() {
                       style={styles.callBtn}
                       onPress={() => handleCallSeller(item.sellerPhone)}
                     >
-                      <Ionicons name="call" size={16} color="#fff" />
+                      <Ionicons name="call" size={16} color="#F5F3EF" />
                       <Text style={styles.btnText}>Call</Text>
                     </TouchableOpacity>
 
@@ -241,7 +241,7 @@ export default function MyListingsScreen() {
                       style={styles.acceptBtn}
                       onPress={() => handleWhatsAppSeller(item)}
                     >
-                      <Ionicons name="logo-whatsapp" size={16} color="#fff" />
+                      <Ionicons name="logo-whatsapp" size={16} color="#F5F3EF" />
                       <Text style={styles.btnText}>WhatsApp</Text>
                     </TouchableOpacity>
                   </View>
@@ -267,19 +267,19 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 14, backgroundColor: '#F1F5F9' },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   headerTitle: { fontSize: 20, fontWeight: 'bold', color: '#0F172A' },
-  logoutBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FEE2E2', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, gap: 4 },
-  logoutText: { color: '#DC2626', fontWeight: 'bold', fontSize: 13 },
+  logoutBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#5E2A2B', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, gap: 4 },
+  logoutText: { color: '#FFF', fontWeight: 'bold', fontSize: 13 },
   tabRow: { flexDirection: 'row', backgroundColor: '#E2E8F0', borderRadius: 10, padding: 4, marginBottom: 12 },
   tabBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 8 },
-  tabActive: { backgroundColor: '#fff', elevation: 1 },
+  tabActive: { backgroundColor: '#F5F3EF', elevation: 1 },
   tabText: { color: '#475569', fontWeight: '600', fontSize: 12 },
-  tabTextActive: { color: '#2563EB', fontWeight: 'bold', fontSize: 12 },
-  card: { backgroundColor: '#fff', padding: 14, borderRadius: 12, marginBottom: 10, elevation: 1 },
+  tabTextActive: { color: '#636380', fontWeight: 'bold', fontSize: 12 },
+  card: { backgroundColor: '#F5F3EF', padding: 14, borderRadius: 12, marginBottom: 10, elevation: 1 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { fontSize: 16, fontWeight: 'bold', color: '#0F172A', flex: 1, marginRight: 8 },
-  price: { fontSize: 16, fontWeight: 'bold', color: '#16A34A' },
+  price: { fontSize: 16, fontWeight: 'bold', color: '#636380' },
   status: { fontSize: 12, fontWeight: '600', marginTop: 4 },
-  avail: { color: '#16A34A' },
+  avail: { color: '#636380' },
   sold: { color: '#94A3B8' },
   bookRef: { fontSize: 14, fontWeight: 'bold', color: '#1E293B', flex: 1, marginRight: 8 },
   reqBadge: { fontSize: 10, fontWeight: 'bold', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, overflow: 'hidden' },
@@ -296,9 +296,9 @@ const styles = StyleSheet.create({
   rejectedNote: { fontSize: 12, color: '#DC2626', marginTop: 8 },
   actions: { flexDirection: 'row', gap: 10, marginTop: 10 },
   soldBtn: { flex: 1, flexDirection: 'row', backgroundColor: '#F59E0B', padding: 9, borderRadius: 8, justifyContent: 'center', alignItems: 'center', gap: 5 },
-  callBtn: { flex: 1, flexDirection: 'row', backgroundColor: '#2563EB', padding: 9, borderRadius: 8, justifyContent: 'center', alignItems: 'center', gap: 5 },
-  acceptBtn: { flex: 1, flexDirection: 'row', backgroundColor: '#16A34A', padding: 9, borderRadius: 8, justifyContent: 'center', alignItems: 'center', gap: 5 },
+  callBtn: { flex: 1, flexDirection: 'row', backgroundColor: '#636380', padding: 9, borderRadius: 8, justifyContent: 'center', alignItems: 'center', gap: 5 },
+  acceptBtn: { flex: 1, flexDirection: 'row', backgroundColor: '#636380', padding: 9, borderRadius: 8, justifyContent: 'center', alignItems: 'center', gap: 5 },
   delBtn: { flex: 1, flexDirection: 'row', backgroundColor: '#DC2626', padding: 9, borderRadius: 8, justifyContent: 'center', alignItems: 'center', gap: 5 },
-  btnText: { color: '#fff', fontWeight: 'bold', fontSize: 13 },
+  btnText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 13 },
   empty: { textAlign: 'center', marginTop: 50, color: '#64748B', fontSize: 14 },
 });

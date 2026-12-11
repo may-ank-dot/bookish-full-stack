@@ -45,7 +45,7 @@ export default function StoresScreen({ navigation }) {
     <View style={styles.container}>
       {/* Area Search Bar */}
       <View style={styles.searchCard}>
-        <Ionicons name="location" size={18} color="#2563EB" />
+        <Ionicons name="location" size={18} color="#636380" />
         <TextInput
           style={styles.cityInput}
           placeholder="Search bookstores by city..."
@@ -75,7 +75,7 @@ export default function StoresScreen({ navigation }) {
           <View style={styles.card}>
             <View style={styles.storeHeader}>
               <View style={styles.iconBox}>
-                <Ionicons name="storefront" size={26} color="#2563EB" />
+                <Ionicons name="storefront" size={26} color="#636380" />
               </View>
               <View style={{ flex: 1, marginLeft: 12 }}>
                 <Text style={styles.brandName}>{item.brandName}</Text>
@@ -93,7 +93,7 @@ export default function StoresScreen({ navigation }) {
                 style={styles.catalogBtn}
                 onPress={() => navigation.navigate('StoreCatalog', { store: item })}
               >
-                <Ionicons name="book-outline" size={16} color="#fff" />
+                <Ionicons name="book-outline" size={16} color="#F5F3EF" />
                 <Text style={styles.btnText}>View Books</Text>
               </TouchableOpacity>
 
@@ -101,7 +101,7 @@ export default function StoresScreen({ navigation }) {
                 style={styles.callBtn}
                 onPress={() => Linking.openURL(`tel:${item.phone}`)}
               >
-                <Ionicons name="call-outline" size={16} color="#2563EB" />
+                <Ionicons name="call-outline" size={16} color="#636380" />
                 <Text style={styles.callText}>Call Store</Text>
               </TouchableOpacity>
             </View>
@@ -117,16 +117,16 @@ const styles = StyleSheet.create({
   searchCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFF',
     padding: 10,
     borderRadius: 12,
     marginBottom: 12,
     elevation: 2,
   },
   cityInput: { flex: 1, marginLeft: 8, fontWeight: '600', color: '#0F172A' },
-  searchBtn: { backgroundColor: '#2563EB', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 8 },
-  searchBtnText: { color: '#fff', fontWeight: 'bold', fontSize: 13 },
-  card: { backgroundColor: '#fff', borderRadius: 12, padding: 14, marginBottom: 10, elevation: 1 },
+  searchBtn: { backgroundColor: '#636380', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 8 },
+  searchBtnText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 13 },
+  card: { backgroundColor: '#FFF', borderRadius: 12, padding: 14, marginBottom: 10, elevation: 1 },
   storeHeader: { flexDirection: 'row', alignItems: 'center' },
   iconBox: {
     width: 46,
@@ -137,13 +137,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   brandName: { fontSize: 17, fontWeight: 'bold', color: '#0F172A' },
-  verifiedTag: { fontSize: 12, color: '#16A34A', fontWeight: '600', marginTop: 2 },
+  verifiedTag: { fontSize: 12, color: '#636380', fontWeight: '600', marginTop: 2 },
   address: { fontSize: 13, color: '#475569', marginTop: 10 },
   actions: { flexDirection: 'row', gap: 10, marginTop: 12 },
   catalogBtn: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: '#2563EB',
+    backgroundColor: '#636380',
     padding: 10,
     borderRadius: 8,
     justifyContent: 'center',
@@ -160,8 +160,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
-  btnText: { color: '#fff', fontWeight: 'bold', fontSize: 13 },
-  callText: { color: '#2563EB', fontWeight: 'bold', fontSize: 13 },
+  btnText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 13 },
+  callText: { color: '#636380', fontWeight: 'bold', fontSize: 13 },
   emptyBox: { alignItems: 'center', marginTop: 60 },
   emptyText: { color: '#64748B', marginTop: 10, fontSize: 14, textAlign: 'center' },
 });

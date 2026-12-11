@@ -56,7 +56,7 @@ export default function HomeScreen({ navigation }) {
       {/* Top Location & Search Header */}
       <View style={styles.headerCard}>
         <View style={styles.locationRow}>
-          <Ionicons name="location" size={18} color="#2563EB" />
+          <Ionicons name="location" size={18} color="#636380" />
           <TextInput
             style={styles.cityInput}
             placeholder="Enter City (e.g., Muzaffarpur)"
@@ -166,23 +166,23 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F1F5F9', paddingHorizontal: 12, paddingTop: 10 },
-  headerCard: { backgroundColor: '#fff', padding: 10, borderRadius: 12, marginBottom: 10, elevation: 2 },
-  locationRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderColor: '#F1F5F9', paddingBottom: 8, marginBottom: 8 },
+  headerCard: { backgroundColor: '#FFF', padding: 10, borderRadius: 12, marginBottom: 10, elevation: 2 },
+  locationRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderColor: '#636380', paddingBottom: 8, marginBottom: 8 },
   cityInput: { flex: 1, marginLeft: 6, fontWeight: '600', color: '#0F172A' },
   applyBtn: { backgroundColor: '#EFF6FF', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 6 },
-  applyText: { color: '#2563EB', fontWeight: 'bold', fontSize: 12 },
+  applyText: { color: '#636380', fontWeight: 'bold', fontSize: 12 },
   searchRow: { flexDirection: 'row', alignItems: 'center' },
   searchInput: { flex: 1, marginLeft: 8, color: '#0F172A' },
   segmentRow: { flexDirection: 'row', backgroundColor: '#E2E8F0', borderRadius: 8, padding: 3, marginBottom: 10 },
   segmentBtn: { flex: 1, paddingVertical: 6, alignItems: 'center', borderRadius: 6 },
-  segmentActive: { backgroundColor: '#fff' },
+  segmentActive: { backgroundColor: '#F5F3EF' },
   segmentText: { fontSize: 12, color: '#475569', fontWeight: '600' },
-  segmentTextActive: { fontSize: 12, color: '#2563EB', fontWeight: 'bold' },
-  chip: { paddingHorizontal: 14, paddingVertical: 6, backgroundColor: '#fff', borderRadius: 20, marginRight: 8, height: 32, justifyContent: 'center' },
-  chipActive: { backgroundColor: '#2563EB' },
+  segmentTextActive: { fontSize: 12, color: '#636380', fontWeight: 'bold' },
+  chip: { paddingHorizontal: 14, paddingVertical: 6, backgroundColor: '#F5F3EF', borderRadius: 20, marginRight: 8, height: 32, justifyContent: 'center' },
+  chipActive: { backgroundColor: '#636380' },
   chipText: { color: '#475569', fontSize: 12, fontWeight: '600' },
-  chipTextActive: { color: '#fff', fontSize: 12, fontWeight: 'bold' },
-  card: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 12, padding: 10, marginBottom: 10, elevation: 1 },
+  chipTextActive: { color: '#F5F3EF', fontSize: 12, fontWeight: 'bold' },
+  card: { flexDirection: 'row', backgroundColor: '#F5F3EF', borderRadius: 12, padding: 10, marginBottom: 10, elevation: 1 },
   image: { width: 82, height: 112, borderRadius: 8, backgroundColor: '#E2E8F0' },
   info: { flex: 1, marginLeft: 12, justifyContent: 'space-between' },
   bookTitle: { fontSize: 16, fontWeight: 'bold', color: '#0F172A' },
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   tagNew: { backgroundColor: '#DBEAFE', color: '#1D4ED8' },
   catLabel: { fontSize: 11, color: '#64748B' },
   bottomRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  price: { fontSize: 17, fontWeight: 'bold', color: '#16A34A' },
+  price: { fontSize: 17, fontWeight: 'bold', color: '#636380' },
   seller: { fontSize: 11, color: '#475569', maxWidth: 130 },
   emptyBox: { alignItems: 'center', marginTop: 60 },
   emptyText: { color: '#64748B', marginTop: 10, fontSize: 15 },

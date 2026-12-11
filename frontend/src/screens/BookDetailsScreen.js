@@ -103,7 +103,7 @@ export default function BookDetailsScreen({ route }) {
           <Ionicons
             name={book.sellerType === 'COMPANY' ? 'storefront' : 'person-circle'}
             size={36}
-            color="#2563EB"
+            color="#636380"
           />
           <View style={{ marginLeft: 12, flex: 1 }}>
             <Text style={styles.sellerName}>{book.sellerName}</Text>
@@ -124,12 +124,12 @@ export default function BookDetailsScreen({ route }) {
         {book.sellerType === 'COMPANY' ? (
           <>
             <TouchableOpacity style={styles.callBtn} onPress={handleCall}>
-              <Ionicons name="call" size={20} color="#fff" />
+              <Ionicons name="call" size={20} color="#F5F3EF" />
               <Text style={styles.btnText}>Call Store</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.waBtn} onPress={handleWhatsApp}>
-              <Ionicons name="logo-whatsapp" size={20} color="#fff" />
+              <Ionicons name="logo-whatsapp" size={20} color="#F5F3EF" />
               <Text style={styles.btnText}>WhatsApp</Text>
             </TouchableOpacity>
           </>
@@ -140,13 +140,13 @@ export default function BookDetailsScreen({ route }) {
             disabled={sending || requestSent}
           >
             {sending ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color="#F5F3EF" />
             ) : (
               <>
                 <Ionicons
                   name={requestSent ? 'checkmark-circle' : 'chatbubble-ellipses'}
                   size={20}
-                  color="#fff"
+                  color="#F5F3EF"
                 />
                 <Text style={styles.btnText}>
                   {requestSent ? 'Buy Request Sent' : 'Send Buy Request'}
@@ -161,7 +161,7 @@ export default function BookDetailsScreen({ route }) {
 }
 
 const styles = StyleSheet.create({
-  wrapper: { flex: 1, backgroundColor: '#fff' },
+  wrapper: { flex: 1, backgroundColor: '#F1F5F9' },
   container: { padding: 16, paddingBottom: 100 },
   cover: {
     width: '100%',
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   category: { fontSize: 13, color: '#64748B', fontWeight: '600' },
   title: { fontSize: 24, fontWeight: 'bold', color: '#0F172A', marginTop: 8 },
   author: { fontSize: 15, color: '#64748B', marginTop: 2 },
-  price: { fontSize: 26, fontWeight: 'bold', color: '#16A34A', marginTop: 10 },
+  price: { fontSize: 26, fontWeight: 'bold', color: '#636380', marginTop: 10 },
   divider: { height: 1, backgroundColor: '#E2E8F0', marginVertical: 16 },
   sectionTitle: { fontSize: 16, fontWeight: 'bold', color: '#1E293B', marginBottom: 6 },
   description: { fontSize: 14, color: '#475569', lineHeight: 20 },
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   sellerName: { fontSize: 16, fontWeight: 'bold', color: '#0F172A' },
-  sellerTag: { fontSize: 12, color: '#2563EB', fontWeight: '600', marginTop: 2 },
+  sellerTag: { fontSize: 12, color: '#636380', fontWeight: '600', marginTop: 2 },
   location: { fontSize: 12, color: '#64748B', marginTop: 4 },
   bottomBar: {
     position: 'absolute',
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     right: 0,
     flexDirection: 'row',
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: '#F5F3EF',
     borderTopWidth: 1,
     borderColor: '#E2E8F0',
     gap: 10,
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
   callBtn: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: '#2563EB',
+    backgroundColor: '#636380',
     padding: 14,
     borderRadius: 10,
     justifyContent: 'center',
@@ -217,17 +217,17 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   sentBtn: {
-    backgroundColor: '#16A34A',
+    backgroundColor: '#636380',
   },
   waBtn: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: '#16A34A',
+    backgroundColor: '#636380',
     padding: 14,
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
   },
-  btnText: { color: '#fff', fontWeight: 'bold', fontSize: 15 },
+  btnText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 15 },
 });

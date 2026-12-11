@@ -184,7 +184,7 @@ export default function RegisterScreen() {
 
       <TouchableOpacity style={styles.button} onPress={handleRegister} disabled={loading}>
         {loading ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color="#F5F3EF" />
         ) : (
           <Text style={styles.buttonText}>
             {accountType === 'COMPANY' ? 'Register Bookstore' : 'Register Account'}
@@ -196,7 +196,7 @@ export default function RegisterScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 24, backgroundColor: '#fff', flexGrow: 1, justifyContent: 'center' },
+  container: { padding: 24, backgroundColor: '#F5F3EF', flexGrow: 1, justifyContent: 'center' },
   title: { fontSize: 26, fontWeight: 'bold', marginBottom: 16, textAlign: 'center', color: '#0F172A' },
   toggleRow: {
     flexDirection: 'row',
@@ -206,10 +206,10 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   toggleBtn: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 8 },
-  toggleActive: { backgroundColor: '#fff', elevation: 1 },
+  toggleActive: { backgroundColor: '#F5F3EF', elevation: 1 },
   toggleText: { fontSize: 13, fontWeight: '600', color: '#475569' },
-  toggleTextActive: { fontSize: 13, fontWeight: 'bold', color: '#2563EB' },
+  toggleTextActive: { fontSize: 13, fontWeight: 'bold', color: '#636380' },
   input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 8, padding: 12, marginBottom: 12 },
-  button: { backgroundColor: '#2563EB', padding: 14, borderRadius: 8, alignItems: 'center', marginTop: 8 },
-  buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  button: { backgroundColor: '#636380', padding: 14, borderRadius: 8, alignItems: 'center', marginTop: 8 },
+  buttonText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 16 },
 });

@@ -48,7 +48,7 @@ export default function StoreCatalogScreen({ route, navigation }) {
             style={styles.callBtn}
             onPress={() => Linking.openURL(`tel:${store.phone}`)}
           >
-            <Ionicons name="call" size={16} color="#fff" />
+            <Ionicons name="call" size={16} color="#F5F3EF" />
             <Text style={styles.btnText}>Call Store</Text>
           </TouchableOpacity>
         </View>
@@ -87,27 +87,27 @@ export default function StoreCatalogScreen({ route, navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F1F5F9', padding: 12 },
-  banner: { backgroundColor: '#fff', padding: 14, borderRadius: 12, marginBottom: 12, elevation: 1 },
+  banner: { backgroundColor: '#F5F3EF', padding: 14, borderRadius: 12, marginBottom: 12, elevation: 1 },
   storeName: { fontSize: 20, fontWeight: 'bold', color: '#0F172A' },
   storeAddress: { fontSize: 13, color: '#475569', marginTop: 4 },
   bannerActions: { flexDirection: 'row', marginTop: 12 },
   callBtn: {
     flexDirection: 'row',
-    backgroundColor: '#2563EB',
+    backgroundColor: '#636380',
     paddingHorizontal: 16,
     paddingVertical: 9,
     borderRadius: 8,
     alignItems: 'center',
     gap: 6,
   },
-  btnText: { color: '#fff', fontWeight: 'bold', fontSize: 13 },
+  btnText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 13 },
   sectionTitle: { fontSize: 15, fontWeight: 'bold', color: '#1E293B', marginBottom: 8 },
-  card: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 10, padding: 10, marginBottom: 10 },
+  card: { flexDirection: 'row', backgroundColor: '#F5F3EF', borderRadius: 10, padding: 10, marginBottom: 10 },
   image: { width: 70, height: 100, borderRadius: 6, backgroundColor: '#E2E8F0' },
   info: { flex: 1, marginLeft: 12, justifyContent: 'space-between' },
   bookTitle: { fontSize: 15, fontWeight: 'bold', color: '#0F172A' },
   author: { fontSize: 13, color: '#64748B' },
-  category: { fontSize: 11, color: '#2563EB', fontWeight: '600' },
-  price: { fontSize: 16, fontWeight: 'bold', color: '#16A34A' },
+  category: { fontSize: 11, color: '#636380', fontWeight: '600' },
+  price: { fontSize: 16, fontWeight: 'bold', color: '#636380' },
   empty: { textAlign: 'center', marginTop: 40, color: '#64748B' },
 });

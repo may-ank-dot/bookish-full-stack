@@ -44,10 +44,10 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fff' },
+  container: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#F5F3EF' },
   title: { fontSize: 32, fontWeight: 'bold', marginBottom: 24, textAlign: 'center', color: '#1E293B' },
   input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 8, padding: 12, marginBottom: 14 },
-  button: { backgroundColor: '#2563EB', padding: 14, borderRadius: 8, alignItems: 'center' },
-  buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
-  link: { marginTop: 16, textAlign: 'center', color: '#2563EB' },
+  button: { backgroundColor: '#636380', padding: 14, borderRadius: 8, alignItems: 'center' },
+  buttonText: { color: '#F5F3EF', fontWeight: 'bold', fontSize: 16 },
+  link: { marginTop: 16, textAlign: 'center', color: '#636380' },
 });
