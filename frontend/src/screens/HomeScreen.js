@@ -23,11 +23,12 @@ export default function HomeScreen({ navigation }) {
   const [selectedCondition, setSelectedCondition] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const fetchBooks = async () => {
+  const fetchBooks = async (overrideCity) => {
+    const activeCity = typeof overrideCity === 'string' ? overrideCity : city;
     setRefreshing(true);
     try {
       const params = {};
-      if (city.trim()) params.city = city.trim();
+      if (activeCity && activeCity.trim()) params.city = activeCity.trim();
       if (title.trim()) params.title = title.trim();
       if (selectedCategory !== 'All') params.category = selectedCategory;
       if (selectedCondition) params.condition = selectedCondition;
@@ -43,13 +44,14 @@ export default function HomeScreen({ navigation }) {
 
   useEffect(() => {
     if (userCity) {
-        setCity(userCity);
+      setCity(userCity);
+      fetchBooks(userCity);
     }
   }, [userCity]);
 
   useEffect(() => {
-    fetchBooks();
-  }, [selectedCategory, selectedCondition,userCity]);
+    fetchBooks(city || userCity);
+  }, [selectedCategory, selectedCondition]);
 
   return (
     <View style={styles.container}>
@@ -62,9 +64,9 @@ export default function HomeScreen({ navigation }) {
             placeholder="Enter City (e.g., Muzaffarpur)"
             value={city}
             onChangeText={setCity}
-            onSubmitEditing={fetchBooks}
+            onSubmitEditing={() => fetchBooks()}
           />
-          <TouchableOpacity style={styles.applyBtn} onPress={fetchBooks}>
+          <TouchableOpacity style={styles.applyBtn} onPress={() => fetchBooks()}>
             <Text style={styles.applyText}>Apply</Text>
           </TouchableOpacity>
         </View>
@@ -120,7 +122,7 @@ export default function HomeScreen({ navigation }) {
       <FlatList
         data={books}
         keyExtractor={(item) => item.id.toString()}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={fetchBooks} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => fetchBooks()} />}
         ListEmptyComponent={
           <View style={styles.emptyBox}>
             <Ionicons name="book-outline" size={48} color="#CBD5E1" />
@@ -133,10 +135,10 @@ export default function HomeScreen({ navigation }) {
             activeOpacity={0.8}
             onPress={() => navigation.navigate('BookDetails', { book: item })}
           >
-            <Image
-              source={{ uri: item.imageUrl || 'https://placehold.co' }}
-              style={styles.image}
-            />
+           <Image
+             source={{ uri: item.imageUrl || 'https://placehold.co' }}
+             style={styles.image}
+           />
             <View style={styles.info}>
               <View>
                 <Text style={styles.bookTitle} numberOfLines={1}>{item.title}</Text>
