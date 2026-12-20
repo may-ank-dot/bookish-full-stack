@@ -78,3 +78,4 @@ yarn-error.*
 /ios
 /android
 >>>>>>> temp-frontend
+backend/src/main/resources/application.properties
