@@ -123,19 +123,11 @@ public class BookController {
     @PostMapping("/upload-image")
     @PreAuthorize("hasAnyRole('COMPANY','CLIENT')")
     public ResponseEntity<?> uploadBookImage(
-        @RequestParam("file")MultipartFile file,
-        HttpServletRequest request
+        @RequestParam("file")MultipartFile file
     ) {
         try {
-            System.out.println("hello");
-            String relativePath = fileStorageService.storeImage(file);
-            String baseUrl = request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort();
-            String fullUrl = baseUrl + relativePath;
-
-            return ResponseEntity.ok(Map.of(
-                    "imageUrl", fullUrl,
-                    "path", relativePath
-            ));
+            String secureUrl = fileStorageService.storeImage(file);
+            return ResponseEntity.ok(Map.of("imageUrl", secureUrl));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }

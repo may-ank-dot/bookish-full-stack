@@ -42,7 +42,6 @@ export default function BookDetailsScreen({ route }) {
     await Linking.openURL(supported ? appUrl : webUrl);
   };
 
-
   const handleSendInquiry = async () => {
     if (sending || requestSent) return;
 
@@ -66,10 +65,25 @@ export default function BookDetailsScreen({ route }) {
   return (
     <View style={styles.wrapper}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Image
-          source={{ uri: book.imageUrl || 'https://placehold.co' }}
-          style={styles.cover}
-        />
+        {/* Swipeable Gallery for Multiple Book Photos */}
+        <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>
+          {(book.imageUrls?.length > 0
+            ? book.imageUrls
+            : ['https://placehold.co']
+          ).map((url, idx) => (
+            <Image
+              key={idx}
+              source={{ uri: url }}
+              style={[styles.cover, { width: 340, marginRight: 8 }]}
+            />
+          ))}
+        </ScrollView>
+
+        {book.imageUrls?.length > 1 && (
+          <Text style={styles.swipeHint}>
+            ← Swipe to view all {book.imageUrls.length} photos →
+          </Text>
+        )}
 
         <View style={styles.badgeRow}>
           <View
@@ -164,11 +178,16 @@ const styles = StyleSheet.create({
   wrapper: { flex: 1, backgroundColor: '#F1F5F9' },
   container: { padding: 16, paddingBottom: 100 },
   cover: {
-    width: '100%',
     height: 280,
     borderRadius: 12,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#E2E8F0',
     resizeMode: 'contain',
+  },
+  swipeHint: {
+    textAlign: 'center',
+    fontSize: 11,
+    color: '#64748B',
+    marginTop: 6,
   },
   badgeRow: { flexDirection: 'row', alignItems: 'center', marginTop: 14, gap: 10 },
   badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6 },

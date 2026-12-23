@@ -7,6 +7,8 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -48,7 +50,10 @@ public class BookModel {
     @Column(nullable = false)
     private String zip;
 
-    private String imageUrl;
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name="book_images", joinColumns = @JoinColumn(name="book_id"))
+    @Column(name = "image_url", nullable = false)
+    private List<String> imageUrls = new ArrayList<>();
 
     // Either company OR client will be populated depending on who listed the book
     @ManyToOne(fetch = FetchType.LAZY)

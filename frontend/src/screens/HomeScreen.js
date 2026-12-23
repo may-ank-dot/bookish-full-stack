@@ -136,7 +136,8 @@ export default function HomeScreen({ navigation }) {
             onPress={() => navigation.navigate('BookDetails', { book: item })}
           >
            <Image
-             source={{ uri: item.imageUrl || 'https://placehold.co' }}
+             source={{ uri: item.imageUrls?.[0] || 'https://placehold.co' }}
+
              style={styles.image}
            />
             <View style={styles.info}>

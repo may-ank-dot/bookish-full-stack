@@ -2,6 +2,7 @@ package com.bookiss.book.dto.book;
 
 import com.bookiss.book.model.book.BookModel;
 import java.math.BigDecimal;
+import java.util.List;
 
 public record BookResponse(
         Long id,
@@ -14,7 +15,7 @@ public record BookResponse(
         Integer stock,
         String city,
         String zip,
-        String imageUrl,
+        List<String> imageUrls,
         String sellerType,
         String sellerName,
         String sellerPhone,
@@ -34,7 +35,7 @@ public record BookResponse(
                 book.getStock(),
                 book.getCity(),
                 book.getZip(),
-                book.getImageUrl(),
+                book.getImageUrls(),
                 isCompany ? "COMPANY" : "CLIENT",
                 isCompany ? book.getCompany().getBrandName()
                         : book.getClient().getFirstName() + " " + book.getClient().getLastName(),

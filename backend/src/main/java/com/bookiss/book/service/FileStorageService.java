@@ -1,32 +1,21 @@
 package com.bookiss.book.service;
 
-import org.springframework.beans.factory.annotation.Value;
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
-import java.util.UUID;
+import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class FileStorageService {
 
-    private final Path fileStorageLocation;
+    private final Cloudinary cloudinary;
     private static final List<String> ALLOWED_TYPES = List.of("image/jpeg", "image/png", "image/webp", "image/jpg");
-
-    public FileStorageService(@Value("${file.upload-dir:uploads}") String uploadDir) {
-        this.fileStorageLocation = Paths.get(uploadDir).toAbsolutePath().normalize();
-        try {
-            Files.createDirectories(this.fileStorageLocation);
-        } catch (IOException ex) {
-            throw new RuntimeException("Could not create upload directory", ex);
-        }
-    }
 
     public String storeImage(MultipartFile file) {
         if (file == null || file.isEmpty()) {
@@ -38,19 +27,17 @@ public class FileStorageService {
             throw new IllegalArgumentException("Only JPG, PNG, and WEBP images are allowed");
         }
 
-        String originalFilename = StringUtils.cleanPath(file.getOriginalFilename() != null ? file.getOriginalFilename() : "book.jpg");
-        String extension = originalFilename.contains(".")
-                ? originalFilename.substring(originalFilename.lastIndexOf("."))
-                : ".jpg";
-
-        String uniqueFileName = UUID.randomUUID() + extension;
-
         try {
-            Path targetLocation = this.fileStorageLocation.resolve(uniqueFileName);
-            Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
-            return "/uploads/" + uniqueFileName;
+            Map<?,?> uploadResult =  cloudinary.uploader().upload(
+                    file.getBytes(),
+                    ObjectUtils.asMap(
+                            "folder","bookiss_books",
+                            "resource_type","image"
+                    )
+            );
+            return uploadResult.get("secure_url").toString();
         } catch (IOException ex) {
-            throw new RuntimeException("Failed to store image file", ex);
+            throw new RuntimeException("Failed to upload image to Cloudinary", ex);
         }
     }
 }

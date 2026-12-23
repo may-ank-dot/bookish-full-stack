@@ -7,6 +7,7 @@ import com.bookiss.book.model.client.ClientModel;
 import com.bookiss.book.model.company.CompanyModel;
 import com.bookiss.book.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,7 +42,16 @@ public class BookService {
         if (client.getCity() == null || client.getZip() == null) {
             throw new IllegalArgumentException("Please update your city and zip in your profile before listing a book.");
         }
+        if(request.imageUrls() == null || request.imageUrls().size() < 3 || request.imageUrls().size() > 5) {
+            throw new IllegalArgumentException("Please upload at least 3 and at most 5 images as imageUrls.");
+        }
 
+        BookModel book = getBookModel(client, request);
+
+        return BookResponse.fromEntity(bookRepository.save(book));
+    }
+    // helper
+    private static @NonNull BookModel getBookModel(ClientModel client, BookRequest request) {
         BookModel book = new BookModel();
         book.setTitle(request.title());
         book.setAuthor(request.author());
@@ -50,12 +60,11 @@ public class BookService {
         book.setPrice(request.price());
         book.setBookCondition("SECOND_HAND");
         book.setStock(request.stock() != null ? request.stock() : 1);
-        book.setImageUrl(request.imageUrl());
+        book.setImageUrls(request.imageUrls());
         book.setCity(client.getCity());
         book.setZip(client.getZip());
         book.setClient(client);
-
-        return BookResponse.fromEntity(bookRepository.save(book));
+        return book;
     }
 
     // Company/Brand lists a book in their area
@@ -69,7 +78,7 @@ public class BookService {
         book.setPrice(request.price());
         book.setBookCondition(request.bookCondition() != null ? request.bookCondition() : "NEW");
         book.setStock(request.stock() != null ? request.stock() : 1);
-        book.setImageUrl(request.imageUrl());
+        book.setImageUrls(request.imageUrls());
         book.setCity(company.getCity());
         book.setZip(company.getZip());
         book.setCompany(company);
@@ -99,7 +108,7 @@ public class BookService {
         if(request.price() != null) book.setPrice(request.price());
         if(request.bookCondition() != null) book.setBookCondition(request.bookCondition());
         if(request.stock() != null) book.setStock(request.stock());
-        if(request.imageUrl() != null) book.setImageUrl(request.imageUrl());
+        if(request.imageUrls() != null) book.setImageUrls(request.imageUrls());
         if(request.category() != null) book.setCategory(request.category());
 
         return BookResponse.fromEntity(bookRepository.save(book));
@@ -117,7 +126,7 @@ public class BookService {
         BookModel book = getOwnedBookOrThrow(bookId,currentUser);
         bookRepository.delete(book);
     }
-    // Helper method to verify loggedin user owns the book
+    // Helper method to verify loggedIn user owns the book
     private BookModel getOwnedBookOrThrow(Long bookId, UserDetails currentUser) {
         BookModel book = bookRepository.findById(bookId)
                 .orElseThrow(
