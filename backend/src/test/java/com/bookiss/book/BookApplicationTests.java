@@ -114,7 +114,12 @@ class BookissApplicationTests {
               "author": "Joshua Bloch",
               "category": "Engineering",
               "description": "Like new condition",
-              "price": 500
+              "price": 500,
+             "imageUrls": [
+				         "https://example.com/book1.jpg",
+				         "https://example.com/book2.jpg",
+				         "https://example.com/book3.jpg"
+				       ]
             }
         """;
 
