@@ -9,6 +9,7 @@ import com.bookiss.book.model.company.CompanyModel;
 import com.bookiss.book.repository.ClientRepository;
 import com.bookiss.book.repository.CompanyRepository;
 import com.bookiss.book.security.JwtService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -30,7 +31,7 @@ public class AuthController {
     private final CompanyRepository companyRepository;
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+    public ResponseEntity<?> register( @Valid @RequestBody RegisterRequest request) {
         if (clientRepository.existsByEmail(request.email())) {
             return ResponseEntity.badRequest().body("Email is already registered");
         }
@@ -54,7 +55,7 @@ public class AuthController {
     }
 
     @PostMapping("/register-company")
-    public ResponseEntity<?> registerCompany(@RequestBody CompanyRegisterRequest request) {
+    public ResponseEntity<?> registerCompany(@Valid @RequestBody CompanyRegisterRequest request) {
         if (companyRepository.existsByEmail(request.email()) || clientRepository.existsByEmail(request.email())) {
             return ResponseEntity.badRequest().body("Email is already registered");
         }
@@ -78,12 +79,10 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
-        System.out.println("before authentication");
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.email(), request.password())
         );
-        System.out.println(authentication);
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         String jwtToken = jwtService.generateToken(userDetails);
 
