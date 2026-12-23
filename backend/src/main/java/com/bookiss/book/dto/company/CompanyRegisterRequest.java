@@ -1,6 +1,7 @@
 package com.bookiss.book.dto.company;
 
 public record CompanyRegisterRequest(
+        
         String brandName,
         String email,
         String password,
