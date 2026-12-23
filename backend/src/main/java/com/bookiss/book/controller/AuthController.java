@@ -84,6 +84,7 @@ public class AuthController {
                 new UsernamePasswordAuthenticationToken(request.email(), request.password())
         );
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+        assert userDetails != null;
         String jwtToken = jwtService.generateToken(userDetails);
 
         String role = (userDetails instanceof CompanyModel company)
