@@ -50,6 +50,9 @@ public class BookModel {
     @Column(nullable = false)
     private String zip;
 
+    @Column(nullable = false)
+    private String locality;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name="book_images", joinColumns = @JoinColumn(name="book_id"))
     @Column(name = "image_url", nullable = false)
@@ -69,4 +72,5 @@ public class BookModel {
 
     @PrePersist
     protected void onCreate() { this.createdAt = Instant.now(); }
+
 }

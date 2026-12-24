@@ -42,6 +42,7 @@ public class ClientModel implements UserDetails {
     private String country;
     private String state;
     private String zip;
+    private String locality;
 
     private String role = "Client";
 

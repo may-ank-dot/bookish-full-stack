@@ -42,6 +42,7 @@ public class AuthController {
         client.setEmail(request.email());
         client.setPassword(passwordEncoder.encode(request.password()));
         client.setPhone(request.phone());
+        client.setLocality(request.locality());
         client.setCity(request.city());
         client.setCountry(request.country());
         client.setState(request.state());
@@ -67,6 +68,7 @@ public class AuthController {
         company.setPhone(request.phone());
         company.setAddress(request.address());
         company.setCity(request.city());
+        company.setLocality(request.locality());
         company.setState(request.state());
         company.setCountry(request.country());
         company.setZip(request.zip());

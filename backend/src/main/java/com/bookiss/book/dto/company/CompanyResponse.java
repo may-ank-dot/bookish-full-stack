@@ -9,6 +9,7 @@ public record CompanyResponse(
         String phone,
         String address,
         String city,
+        String locality,
         String state,
         String country,
         String zip
@@ -20,6 +21,7 @@ public record CompanyResponse(
                 company.getEmail(),
                 company.getPhone(),
                 company.getAddress(),
+                company.getLocality(),
                 company.getCity(),
                 company.getState(),
                 company.getCountry(),

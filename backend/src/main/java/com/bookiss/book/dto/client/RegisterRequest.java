@@ -29,6 +29,8 @@ public record RegisterRequest(
         @NotBlank(message = "City is required")
         String city,
 
+        @NotBlank(message = "Locality is required")
+        String locality,
         String country,
         String state,
 

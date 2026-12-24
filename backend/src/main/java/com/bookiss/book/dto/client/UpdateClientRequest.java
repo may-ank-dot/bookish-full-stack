@@ -5,6 +5,7 @@ public record UpdateClientRequest(
         String lastName,
         String phone,
         String city,
+        String locality,
         String country,
         String state,
         String zip

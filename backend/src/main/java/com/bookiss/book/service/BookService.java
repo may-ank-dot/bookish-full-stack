@@ -8,10 +8,15 @@ import com.bookiss.book.model.company.CompanyModel;
 import com.bookiss.book.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -21,11 +26,31 @@ public class BookService {
     private final BookRepository bookRepository;
 
     // Browse & filter books by area, category, title, and condition
-    public List<BookResponse> filterBooks(String city, String zip, String category, String title, String condition) {
-        return bookRepository.searchBooks(city, zip, category, title, condition)
-                .stream()
-                .map(BookResponse::fromEntity)
-                .toList();
+    public Page<BookResponse> filterBooks(
+            String city,
+            String locality,
+            String zip,
+            String category,
+            String title,
+            String condition,
+            BigDecimal minPrice,
+            BigDecimal maxPrice,
+            int page,
+            int size,
+            String sortBy
+    ) {
+        Sort sort = switch (sortBy != null ? sortBy.toLowerCase() : "newest") {
+            case "price_asc" -> Sort.by(Sort.Direction.ASC, "price");
+            case "price_desc" -> Sort.by(Sort.Direction.DESC, "price");
+            default -> Sort.by(Sort.Direction.ASC, "createdAt");
+        };
+
+        int safeSize = Math.min(Math.max(size,1),50);
+        Pageable pageable = PageRequest.of(Math.max(page,0), safeSize, sort);
+
+        return bookRepository.searchBooks(
+                city, locality, zip, category, title, condition, minPrice, maxPrice, pageable
+        ).map(BookResponse::fromEntity);
     }
 
     // Get all books sold by a specific local company/brand
@@ -39,8 +64,8 @@ public class BookService {
     // Client lists a second-hand book in their area
     @Transactional
     public BookResponse addSecondHandBookByClient(ClientModel client, BookRequest request) {
-        if (client.getCity() == null || client.getZip() == null) {
-            throw new IllegalArgumentException("Please update your city and zip in your profile before listing a book.");
+        if (client.getCity() == null || client.getZip() == null || client.getLocality() == null) {
+            throw new IllegalArgumentException("Please update your city, zip, and locality in your profile before listing a book.");
         }
         if(request.imageUrls() == null || request.imageUrls().size() < 3 || request.imageUrls().size() > 5) {
             throw new IllegalArgumentException("Please upload at least 3 and at most 5 images as imageUrls.");
@@ -63,6 +88,7 @@ public class BookService {
         book.setImageUrls(request.imageUrls());
         book.setCity(client.getCity());
         book.setZip(client.getZip());
+        book.setLocality(client.getLocality());
         book.setClient(client);
         return book;
     }
@@ -74,6 +100,7 @@ public class BookService {
         book.setTitle(request.title());
         book.setAuthor(request.author());
         book.setCategory(request.category());
+        book.setLocality(company.getLocality());
         book.setDescription(request.description());
         book.setPrice(request.price());
         book.setBookCondition(request.bookCondition() != null ? request.bookCondition() : "NEW");

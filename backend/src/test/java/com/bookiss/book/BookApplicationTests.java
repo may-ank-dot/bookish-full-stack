@@ -44,6 +44,7 @@ class BookissApplicationTests {
               "password": "password123",
               "phone": "9876543210",
               "city": "Ghaziabad",
+              "locality": "Indrapuram",
               "state": "Uttar Pradesh",
               "country": "India",
               "zip": "201001"
@@ -69,6 +70,7 @@ class BookissApplicationTests {
               "password": "password123",
               "phone": "9123456780",
               "city": "Ghaziabad",
+              "locality": "Indrapuram",
               "state": "Uttar Pradesh",
               "country": "India",
               "zip": "201002"
@@ -140,9 +142,9 @@ class BookissApplicationTests {
 						.param("city", "Ghaziabad")
 						.param("category", "Engineering"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$", hasSize(1)))
-				.andExpect(jsonPath("$[0].title").value("Effective Java"))
-				.andExpect(jsonPath("$[0].sellerPhone").value(nullValue()));
+				.andExpect(jsonPath("$.content", hasSize(1)))
+				.andExpect(jsonPath("$.content[0].title").value("Effective Java"))
+				.andExpect(jsonPath("$.content[0].sellerPhone").value(nullValue()));
 	}
 
 	@Test

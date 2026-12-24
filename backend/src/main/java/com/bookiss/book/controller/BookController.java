@@ -5,10 +5,9 @@ import com.bookiss.book.dto.book.BookResponse;
 import com.bookiss.book.model.client.ClientModel;
 import com.bookiss.book.model.company.CompanyModel;
 import com.bookiss.book.service.BookService;
-import com.bookiss.book.service.CompanyService;
 import com.bookiss.book.service.FileStorageService;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -16,6 +15,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -29,14 +29,25 @@ public class BookController {
 
     // Public: Filter books by area (city/zip), category, name (title), or condition (NEW / SECOND_HAND)
     @GetMapping
-    public ResponseEntity<List<BookResponse>> getBooks(
+    public ResponseEntity<Page<BookResponse>> getBooks(
             @RequestParam(required = false) String city,
+            @RequestParam(required = false) String locality,
             @RequestParam(required = false) String zip,
             @RequestParam(required = false) String category,
             @RequestParam(required = false) String title,
-            @RequestParam(required = false) String condition
+            @RequestParam(required = false) String condition,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size,
+            @RequestParam(defaultValue = "newest") String sortBy
     ) {
-        return ResponseEntity.ok(bookService.filterBooks(city, zip, category, title, condition));
+        return ResponseEntity.ok(
+                bookService.
+                        filterBooks(
+                                city, locality, zip, category, title, condition,
+                                minPrice, maxPrice, page, size, sortBy
+                        ));
     }
 
     // Public: Get all books from a specific local brand/store

@@ -38,6 +38,7 @@ public class CompanyModel implements UserDetails {
 
     @Column(nullable = false)
     private String city;
+    private String locality;
 
     private String state;
     private String country;

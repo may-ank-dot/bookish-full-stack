@@ -26,6 +26,8 @@ public record CompanyRegisterRequest(
         @NotBlank(message = "City is required")
         String city,
 
+        @NotBlank(message = "Locality is required")
+        String locality,
         String state,
         String country,
 
