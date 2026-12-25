@@ -79,7 +79,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Allows browser preflight checks
-                        .requestMatchers("/api/auth/**", "/error", "/uploads/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/error", "/uploads/**","/actuator/health").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/books/**", "/api/companies/**").permitAll()
                         .requestMatchers("/api/client/**").hasRole("CLIENT")
                         .requestMatchers("/api/company/**").hasRole("COMPANY")

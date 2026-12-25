@@ -31,7 +31,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
         String path = request.getRequestURI();
         // Skip rate limiting for static assets or OPTIONS preflight requersts
-        if ("OPTIONS".equals(request.getMethod()) || path.startsWith("/uploads")) {
+        if ("OPTIONS".equals(request.getMethod())
+                || path.startsWith("/uploads")
+                || path.startsWith("/actuator/health")
+        ) {
             filterChain.doFilter(request, response);
             return;
         }
