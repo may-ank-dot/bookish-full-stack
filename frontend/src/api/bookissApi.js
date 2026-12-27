@@ -5,6 +5,8 @@ export const authApi = {
   registerClient: (data) => api.post('/auth/register', data),
   registerCompany: (data) => api.post('/auth/register-company', data),
   login: (data) => api.post('/auth/login', data),
+  forgotPassword: (email) => api.post('/auth/forgot-password', { email }),
+  resetPassword: (data) => api.post('/auth/reset-password', data), // { email, otp, newPassword }
 };
 
 // B. CLIENT PROFILE (/api/client)
@@ -26,6 +28,7 @@ export const companyApi = {
 export const booksApi = {
   search: (params) => api.get('/books', { params }),
   getByCompany: (companyId) => api.get(`/books/company/${companyId}`),
+  getById: (id) => api.get(`/books/${id}`),
   uploadImage: (file) => {
     const formData = new FormData();
     formData.append('file', file);

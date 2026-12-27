@@ -12,10 +12,15 @@ export default function Home() {
   const [filters, setFilters] = useState({
     title: '',
     city: '',
+    locality: '',
     zip: '',
     category: '',
     condition: '',
+    sortBy: 'newest',
+    page: 0,
+    size: 12,
   });
+  const [pageMeta, setPageMeta] = useState({number: 0, totalPages: 1, totalElements: 0 });
 
   const fetchBooks = async (overrideFilters) => {
     const active = overrideFilters || filters;
@@ -26,8 +31,13 @@ export default function Home() {
         Object.entries(active).filter(([, v]) => String(v).trim() !== '')
       );
       const res = await booksApi.search(cleanParams);
-      const list = Array.isArray(res.data) ? res.data : res.data?.content ?? [];
-      setBooks(list);
+      const isPage = res.data && !Array.isArray(res.data) && Array.isArray(res.data.content);
+      setBooks(isPage ? res.data.content : Array.isArray(res.data) ? res.data : []);
+      setPageMeta(
+        isPage
+          ? { number: res.data.number, totalPages: res.data.totalPages, totalElements: res.data.totalElements }
+          : { number: 0, totalPages: 1, totalElements: Array.isArray(res.data) ? res.data.length : 0 }
+);
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -118,6 +128,31 @@ export default function Home() {
                     onChange={(e) => setFilters({ ...filters, category: e.target.value })}
                   />
                 </div>
+                <div>
+                  <label className="label">Locality / Neighborhood</label>
+                  <input
+                    className="input"
+                    placeholder="e.g. Indirapuram, Sector 62"
+                    value={filters.locality}
+                    onChange={(e) => setFilters({ ...filters, locality: e.target.value, page: 0 })}
+                  />
+                </div>
+                <div>
+                  <label className="label">Sort By</label>
+                  <select
+                    className="select"
+                    value={filters.sortBy}
+                    onChange={(e) => {
+                      const next = { ...filters, sortBy: e.target.value, page: 0 };
+                      setFilters(next);
+                      fetchBooks(next);
+                    }}
+                  >
+                    <option value="newest">Newest First</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                  </select>
+                </div>
                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px' }}>
                   <button type="submit" className="btn">Apply</button>
                   <button type="button" className="btn-outline" onClick={clearAll}>Reset</button>
@@ -178,6 +213,37 @@ export default function Home() {
           </div>
         ) : (
           <div className="grid-3">
+            {pageMeta.totalPages > 1 && (
+              <div className="row" style={{ justifyContent: 'center', marginTop: '32px', gap: '12px' }}>
+                <button
+                  type="button"
+                  className="btn-outline"
+                  disabled={pageMeta.number <= 0 || loading}
+                  onClick={() => {
+                    const next = { ...filters, page: pageMeta.number - 1 };
+                    setFilters(next);
+                    fetchBooks(next);
+                  }}
+                >
+                  ← Previous
+                </button>
+                <span className="muted" style={{ fontSize: '0.9rem' }}>
+                  Page {pageMeta.number + 1} of {pageMeta.totalPages}
+                </span>
+                <button
+                  type="button"
+                  className="btn-outline"
+                  disabled={pageMeta.number + 1 >= pageMeta.totalPages || loading}
+                  onClick={() => {
+                    const next = { ...filters, page: pageMeta.number + 1 };
+                    setFilters(next);
+                    fetchBooks(next);
+                  }}
+                >
+                  Next →
+                </button>
+              </div>
+            )}
             {books.map((book) => {
               const coverUrl =
                 Array.isArray(book.imageUrls) && book.imageUrls.length > 0
@@ -218,7 +284,8 @@ export default function Home() {
                         {book.bookCondition === 'NEW' ? 'New' : 'Second-Hand'}
                       </span>
                       <span className="muted" style={{ fontSize: '0.8rem' }}>
-                        {book.city}{book.zip ? `, ${book.zip}` : ''}
+                        {[book.locality, book.city].filter(Boolean).join(', ')}
+                        {book.zip ? ` (${book.zip})` : ''}
                       </span>
                     </div>
 

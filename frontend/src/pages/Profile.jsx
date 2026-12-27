@@ -19,7 +19,7 @@ export default function Profile() {
     e.preventDefault();
     await clientApi.updateProfile({
       firstName: profile.firstName, lastName: profile.lastName,
-      phone: profile.phone, city: profile.city,
+      phone: profile.phone, city: profile.city, locality: profile.locality,
       state: profile.state, country: profile.country, zip: profile.zip,
     });
     setMsg('Profile updated.');
@@ -56,6 +56,9 @@ export default function Profile() {
             <div><label className="label">Phone</label><input className="input" value={profile.phone || ''} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} /></div>
             <div className="grid-2" style={{ gap: '12px' }}>
               <div><label className="label">City</label><input className="input" value={profile.city || ''} onChange={(e) => setProfile({ ...profile, city: e.target.value })} /></div>
+              <div><label className="label">Locality / Neighborhood</label><input className="input" value={profile.locality || ''} onChange={(e) => setProfile({ ...profile, locality: e.target.value })} /></div>
+              <div><label className="label">State</label><input className="input" value={profile.state || ''} onChange={(e) => setProfile({ ...profile, state: e.target.value })} /></div>
+              <div><label className="label">Country</label><input className="input" value={profile.country || ''} onChange={(e) => setProfile({ ...profile, country: e.target.value })} /></div>
               <div><label className="label">PIN / Zip</label><input className="input" value={profile.zip || ''} onChange={(e) => setProfile({ ...profile, zip: e.target.value })} /></div>
             </div>
             <button type="submit" className="btn" style={{ width: 'fit-content' }}>Save Changes</button>

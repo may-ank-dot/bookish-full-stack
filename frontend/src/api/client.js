@@ -21,6 +21,9 @@ api.interceptors.response.use(
       localStorage.removeItem('bookiss_token');
       localStorage.removeItem('bookiss_role');
     }
+    if (error.response?.status === 429) {
+      error.message = 'Too many requests. Please wait a moment and try again.';
+    }
     return Promise.reject(error);
   }
 );
