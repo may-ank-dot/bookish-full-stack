@@ -9,6 +9,7 @@ import com.bookish.book.model.company.CompanyModel;
 import com.bookish.book.repository.ClientRepository;
 import com.bookish.book.repository.CompanyRepository;
 import com.bookish.book.security.JwtService;
+import com.bookish.book.service.PasswordResetService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -29,6 +32,7 @@ public class AuthController {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final CompanyRepository companyRepository;
+    private final PasswordResetService passwordResetService;
 
     @PostMapping("/register")
     public ResponseEntity<?> register( @Valid @RequestBody RegisterRequest request) {
@@ -96,4 +100,27 @@ public class AuthController {
         return ResponseEntity.ok(new AuthResponse(jwtToken, role));
     }
 
+    @PostMapping("/forgot-password")
+    public ResponseEntity<Map<String, String>> forgotPassword(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        if (email == null || email.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Email is required"));
+        }
+        passwordResetService.initiatePasswordReset(email.trim().toLowerCase());
+        return ResponseEntity.ok(Map.of("message", "If that email exists, a 6-digit reset OTP has been sent."));
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<Map<String, String>> resetPassword(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        String otp = body.get("otp");
+        String newPassword = body.get("newPassword");
+
+        if (email == null || otp == null || newPassword == null || newPassword.length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Valid email, 6-digit OTP, and password (min 6 chars) are required"));
+        }
+
+        passwordResetService.resetPassword(email.trim().toLowerCase(), otp.trim(), newPassword);
+        return ResponseEntity.ok(Map.of("message", "Password has been reset successfully. Please log in."));
+    }
 }

@@ -6,6 +6,7 @@ import com.bookish.book.model.client.ClientModel;
 import com.bookish.book.repository.BookInquiryRepository;
 import com.bookish.book.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,12 +20,29 @@ public class InquiryService {
 
     private final BookInquiryRepository inquiryRepository;
     private final BookRepository bookRepository;
+    private final EmailService emailService;
 
     @Transactional
     public void sendInquiry(Long bookId, ClientModel buyer, String customMessage) {
         BookModel book = bookRepository.findById(bookId)
                 .orElseThrow(() -> new IllegalArgumentException("Book not found"));
 
+        BookInquiryModel inquiry = getBookInquiryModel(buyer, customMessage, book);
+
+        inquiryRepository.save(inquiry);
+
+        if(book.getClient() != null){
+            emailService.sendNewInquiryAlert(
+                    book.getClient().getEmail(),
+                    book.getClient().getFirstName(),
+                    buyer.getFirstName() + " " + buyer.getLastName(),
+                    book.getTitle(),
+                    customMessage
+            );
+        }
+    }
+
+    private static @NonNull BookInquiryModel getBookInquiryModel(ClientModel buyer, String customMessage, BookModel book) {
         if (book.getClient() != null && book.getClient().getId().equals(buyer.getId())) {
             throw new IllegalArgumentException("You cannot send an inquiry on your own book");
         }
@@ -37,7 +55,7 @@ public class InquiryService {
         inquiry.setBook(book);
         inquiry.setBuyer(buyer);
         inquiry.setMessage(message);
-        inquiryRepository.save(inquiry);
+        return inquiry;
     }
 
     @Transactional(readOnly = true)
@@ -75,6 +93,14 @@ public class InquiryService {
 
         inquiry.setStatus(normalizedStatus);
         inquiryRepository.save(inquiry);
+
+        emailService.sendInquiryStatusUpdate(
+                inquiry.getBuyer().getEmail(),
+                inquiry.getBuyer().getFirstName(),
+                seller.getFirstName() + " " + seller.getFirstName(),
+                inquiry.getBook().getTitle(),
+                normalizedStatus
+        );
     }
 
     @Transactional(readOnly = true)
