@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +23,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/books")
 @RequiredArgsConstructor
+@EnableMethodSecurity // To PreAuthorize to work
 public class BookController {
 
     private final BookService bookService;
@@ -101,7 +103,7 @@ public class BookController {
     }
 
     @PatchMapping("/{id}/sold")
-    @PreAuthorize("hasAnyRole('COMPANY','CLIENT'")
+    @PreAuthorize("hasAnyRole('COMPANY','CLIENT')")
     public ResponseEntity<?> markBookAsSold(
             @AuthenticationPrincipal UserDetails currentUser,
             @PathVariable Long id
@@ -116,7 +118,7 @@ public class BookController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('COMPANY','CLIENT'")
+    @PreAuthorize("hasAnyRole('COMPANY','CLIENT')")
     public ResponseEntity<?> deleteBook(
             @AuthenticationPrincipal UserDetails currentUser,
             @PathVariable Long id
