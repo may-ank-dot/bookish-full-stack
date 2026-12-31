@@ -70,6 +70,9 @@ public class BookModel {
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(nullable = false)
+    private boolean hidden = false;
+
     @PrePersist
     protected void onCreate() { this.createdAt = Instant.now(); }
 

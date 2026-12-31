@@ -15,6 +15,7 @@ public interface BookRepository extends JpaRepository<BookModel, Long> {
     @Query("""
         SELECT b FROM BookModel b
         WHERE b.stock > 0
+          AND b.hidden = false
           AND (:city IS NULL OR LOWER(b.city) = LOWER(:city))
           AND (:locality IS NULL OR LOWER(b.locality) LIKE LOWER(CONCAT('%',:locality, '%')))
           AND (:zip IS NULL OR b.zip = :zip)
