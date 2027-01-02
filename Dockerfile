@@ -1,11 +1,15 @@
-FROM maven:3.9.9-eclipse-temurin-25-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /app
 
-COPY backend/pom.xml .
-RUN mvn dependency:go-offline
+# Copy Maven wrapper from the repository root
+COPY .mvn/ .mvn/
+COPY mvnw .
+RUN chmod +x mvnw
 
+COPY backend/pom.xml .
+RUN ./mvnw dependency:go-offline -B
 COPY backend/src ./src
-RUN mvn clean package -DskipTests
+RUN ./mvnw clean package -DskipTests -B
 
 FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
